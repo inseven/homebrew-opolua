@@ -15,7 +15,9 @@ class GitHub(object):
         headers = {'Accept': 'application/vnd.github.v3+json'}
         if self.token is not None:
             headers['Authorization'] = self.token
-        return requests.get(url=url, params=params, headers=headers).json()
+        response = requests.get(url=url, params=params, headers=headers)
+        response.raise_for_status()
+        return response.json()
 
 def main():
 
