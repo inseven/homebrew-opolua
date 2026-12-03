@@ -23,12 +23,14 @@ trap cleanup EXIT
 mkdir -p "$CASKS_DIRECTORY"
 
 # Metadata.
-export NAME="OpoLua"
+export NAME="OpoLua Qt"
 export DESCRIPTION="Runtime and Viewer for EPOC Programs and Files"
 export HOMEPAGE="https://opolua.org"
 
 # Get the URL of the latest release.
-export URL=`exec uv run --project "$ROOT_DIRECTORY" latest "$@"`
+eval "$( exec uv run --project "$ROOT_DIRECTORY" latest "$@" )"
+export VERSION
+export URL
 
 # Download the latest release and generate the shasum.
 curl -o "$TEMPORARY_DIRECTORY/OpoLua.zip" -L "$URL"

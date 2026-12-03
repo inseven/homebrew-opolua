@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import json
 import os
 
 import requests
@@ -28,7 +29,8 @@ def main():
     # Select the correct asset.
     for asset in assets:
         if asset["name"].startswith("OpoLua-Qt-macOS-"):
-            print(asset["browser_download_url"])
+            print(f"VERSION={releases[0]["name"]}")
+            print(f"URL={asset["browser_download_url"]}")
             exit()
     exit("Failed to find command asset.")
 
