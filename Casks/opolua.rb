@@ -1,4 +1,4 @@
-cask "OpoLua Qt" do
+cask "opolua" do
   arch arm: "arm64", intel: "x86_64"
 
   version "2.12.0"
