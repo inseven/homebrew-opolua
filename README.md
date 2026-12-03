@@ -4,8 +4,8 @@
 
  ```sh
  brew tap inseven/opolua
- brew trust --formula inseven/opolua/opolua
- brew install opolua
+ brew trust --cask inseven/opolua/opolua
+ brew install --cask opolua
  ```
 
 ## Update
