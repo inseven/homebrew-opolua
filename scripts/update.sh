@@ -23,6 +23,7 @@ trap cleanup EXIT
 mkdir -p "$CASKS_DIRECTORY"
 
 # Metadata.
+export TOKEN="opolua"
 export NAME="OpoLua Qt"
 export DESCRIPTION="Runtime and Viewer for EPOC Programs and Files"
 export HOMEPAGE="https://opolua.org"

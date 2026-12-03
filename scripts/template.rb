@@ -1,4 +1,4 @@
-cask "$NAME" do
+cask "$TOKEN" do
   arch arm: "arm64", intel: "x86_64"
 
   version "$VERSION"
