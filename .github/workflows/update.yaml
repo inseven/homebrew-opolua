@@ -42,19 +42,18 @@ jobs:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: scripts/update.sh
 
-    - name: Update the repository
-      if: github.ref == 'refs/heads/main'
-      uses: stefanzweifel/git-auto-commit-action@v7
-      id: commit
-      with:
-        commit_message: "feat: Update Homebrew Cask"
-        branch: actions/update-cask
-        create_branch: true
-
     - name: Create pull request
-      if: steps.commit.outputs.changes_detected == 'true'
+      uses: peter-evans/create-pull-request@v8
+      id: pull-request
+      with:
+        token: ${{ secrets.ACTIONS_PAT }}
+        branch: actions/update-cask
+        commit-message: "feat: Update Homebrew Cask"
+        title: "feat: Update Homebrew Cask"
+        delete-branch: true
+
+    - name: Set pull request to auto-merge
+      if: steps.pull-request.outputs.pull-request-operation == 'created'
       env:
         GH_TOKEN: ${{ secrets.ACTIONS_PAT }}
-      run: |
-        gh pr create --head actions/update-cask --base main --fill || true
-        gh pr merge actions/update-cask --auto --squash
+      run: gh pr merge --auto --squash "${{ steps.pull-request.outputs.pull-request-number }}"
