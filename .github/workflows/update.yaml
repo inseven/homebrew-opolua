@@ -45,7 +45,7 @@ jobs:
     - name: Update the repository
       if: github.ref == 'refs/heads/main'
       uses: stefanzweifel/git-auto-commit-action@v7
-      id: auto-commit
+      id: commit
       with:
         commit_message: "feat: Update Homebrew Cask"
         branch: actions/update-cask
