@@ -1,11 +1,20 @@
-# Inseven Incontext
+# OpoLua Homebrew Formula
 
-## How do I install these formulae?
+## Install
 
-`brew install inseven/incontext/<formula>`
+ ```sh
+ brew tap inseven/opolua
+ brew trust --formula inseven/opolua/opolua
+ brew install opolua
+ ```
 
-Or `brew tap inseven/incontext` and then `brew install <formula>`.
+## Update
 
-## Documentation
+Update the formula manually:
 
-`brew help`, `man brew` or check [Homebrew's documentation](https://docs.brew.sh).
+```sh
+mise trust
+mise install
+./scripts/build.sh
+```
+

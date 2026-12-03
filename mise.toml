@@ -1,0 +1,8 @@
+[tools]
+hatch = "latest"
+python = "latest"
+uv = "latest"
+
+[env]
+
+UV_PYTHON_PREFERENCE = "only-system"

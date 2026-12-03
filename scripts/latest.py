@@ -11,26 +11,23 @@ class GitHub(object):
         self.token = token
 
     def get(self, url, params={}):
-        return requests.get(url=url,
-                            params=params,
-                            headers={'Accept': 'application/vnd.github.v3+json',
-                                     'Authorization': self.token}).json()
+        headers = {'Accept': 'application/vnd.github.v3+json'}
+        if self.token is not None:
+            headers['Authorization'] = self.token
+        return requests.get(url=url, params=params, headers=headers).json()
 
 def main():
 
-    if "GITHUB_TOKEN" not in os.environ:
-        exit("'GITHUB_TOKEN' environment variable not set.")
-
-    gh = GitHub(token=os.environ['GITHUB_TOKEN'])
-
-    releases = gh.get("https://api.github.com/repos/inseven/incontext-waialua/releases",
+    # Get the latest release.
+    gh = GitHub(token=os.environ['GITHUB_TOKEN'] if 'GITHUB_TOKEN' in os.environ else None)
+    releases = gh.get("https://api.github.com/repos/inseven/opolua/releases",
                       params={'per_page': 1})
     assert len(releases) == 1
     assets = gh.get(releases[0]['assets_url'])
 
     # Select the correct asset.
     for asset in assets:
-        if asset["name"].startswith("incontext-"):
+        if asset["name"].startswith("OpoLua-Qt-macOS-"):
             print(asset["browser_download_url"])
             exit()
     exit("Failed to find command asset.")

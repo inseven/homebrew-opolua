@@ -1,0 +1,21 @@
+[project]
+name = "opolua-homebrew-formula"
+version = "0.0.0"
+readme = "README.md"
+requires-python = ">=3.15"
+authors = [
+  {name = "Jason Morley", email = "hello@jbmorley.co.uk"},
+]
+dependencies = [
+  "requests",
+]
+
+[project.scripts]
+latest = "scripts.latest:main"
+
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["scripts"]
