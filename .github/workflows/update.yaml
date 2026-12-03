@@ -47,4 +47,14 @@ jobs:
       uses: stefanzweifel/git-auto-commit-action@v7
       id: auto-commit
       with:
-        commit_message: "Update formula"
+        commit_message: "feat: Update Homebrew Cask"
+        branch: actions/update-cask
+        create_branch: true
+
+    - name: Create pull request
+      if: steps.commit.outputs.changes_detected == 'true'
+      env:
+        GH_TOKEN: ${{ secrets.ACTIONS_PAT }}
+      run: |
+        gh pr create --head actions/update-cask --base main --fill || true
+        gh pr merge actions/update-cask --auto --squash
