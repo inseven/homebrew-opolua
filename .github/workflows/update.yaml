@@ -44,6 +44,7 @@ jobs:
 
     - name: Create pull request
       uses: peter-evans/create-pull-request@v8
+      if: github.ref == 'refs/heads/main'
       id: pull-request
       with:
         token: ${{ secrets.ACTIONS_PAT }}
