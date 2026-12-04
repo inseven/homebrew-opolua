@@ -1,5 +1,5 @@
 [tools]
-gh = "2.106.0"
+gh = "2.106.1"
 hatch = "latest"
 python = "latest"
 uv = "latest"
