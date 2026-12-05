@@ -1,11 +1,11 @@
 cask "opolua" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "2.12.2"
-  sha256 arm:   "64d7c7a7405042bc13641d1cae5673b001f2045700333d4da8686dae8b098aea",
-         intel: "64d7c7a7405042bc13641d1cae5673b001f2045700333d4da8686dae8b098aea"
+  version "2.12.3"
+  sha256 arm:   "55ffcb40202bff270cd9405ee72d8db6a127bf4cb2928432bb6223938ac0bf7d",
+         intel: "55ffcb40202bff270cd9405ee72d8db6a127bf4cb2928432bb6223938ac0bf7d"
 
-  url "https://github.com/inseven/opolua/releases/download/2.12.2/OpoLua-Qt-macOS-2.12.2-261204095605716052.zip"
+  url "https://github.com/inseven/opolua/releases/download/2.12.3/OpoLua-Qt-macOS-2.12.3-261205034504416449.zip"
   name "OpoLua Qt"
   desc "Runtime and Viewer for EPOC Programs and Files"
   homepage "https://opolua.org"
